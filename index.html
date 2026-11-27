@@ -101,9 +101,9 @@
                 <h2 class="text-xl font-bold mt-2">ยินดีต้อนรับสู่ ART-LAB Ecosystem</h2>
                 <p class="text-xs text-amber-100 mt-1">พื้นที่สร้างสรรค์ผลงานศิลปะดิจิทัลอย่างไร้ขีดจำกัด พัฒนาผู้เรียนด้วยนวัตกรรมเชิงประจักษ์</p>
                 <div class="mt-3 flex flex-wrap gap-2">
-                    <a href="https://line.me/ti/g/te8cvj8Kms" target="_blank" class="bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95">
+                    <button onclick="openLineModal()" class="bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow flex items-center gap-1.5 transition active:scale-95">
                         <span>💬</span> เข้ากลุ่ม LINE ศิลปะ
-                    </a>
+                    </button>
                     <a href="#labs" class="bg-white text-orange-700 text-xs font-bold px-3 py-2 rounded-xl shadow transition active:scale-95">เข้าสู่ห้องทดลอง ➔</a>
                     <button onclick="openModal('วิธีเข้าใช้งานสำหรับนักเรียน', '1. กดเข้ากลุ่ม LINE ห้องเรียนศิลปะ เพื่อรับแจ้งเตือนและพูดคุยสอบถามครูสิปปกรได้ตลอดเวลา\n\n2. สแกน QR Code หรือคลิกลิงก์เว็บไซต์ ART-LAB เพื่อศึกษาเนื้อหาและลองสุ่มโจทย์ Sketch Design\n\n3. สร้างสรรค์ผลงาน แล้วกดส่งชิ้นงานพร้อมแนบภาพถ่าย/ลิงก์ Canva ผ่าน Google Classroom (รหัส: kvnl5t7n)')" class="bg-amber-700/60 text-white text-xs font-bold px-3 py-2 rounded-xl">📱 วิธีเข้าใช้งาน</button>
                 </div>
@@ -121,7 +121,7 @@
                     <label class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer">
                         <input type="checkbox" onchange="updateChecklist()" class="readiness-chk w-4 h-4 accent-indigo-600 rounded">
                         <span class="text-slate-700 flex-1">1. กดเข้าร่วมกลุ่ม LINE ห้องเรียนศิลปะแล้ว</span>
-                        <a href="https://line.me/ti/g/te8cvj8Kms" target="_blank" class="text-[10px] font-bold text-[#06C755] underline">กดเข้ากลุ่ม ↗</a>
+                        <button type="button" onclick="openLineModal()" class="text-[10px] font-bold text-[#06C755] underline">กดเข้ากลุ่ม ↗</button>
                     </label>
                     <label class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100 cursor-pointer">
                         <input type="checkbox" onchange="updateChecklist()" class="readiness-chk w-4 h-4 accent-indigo-600 rounded">
@@ -400,9 +400,9 @@
             <div class="bg-slate-900 rounded-2xl p-4 text-white space-y-3 shadow-md">
                 <p class="text-xs text-slate-300">แหล่งสืบค้นข้อมูลภายนอกและช่องทางติดต่อสื่อสาร:</p>
                 <div class="grid grid-cols-2 gap-2">
-                    <a href="https://line.me/ti/g/te8cvj8Kms" target="_blank" class="col-span-2 bg-[#06C755] hover:bg-[#05b34c] text-white p-3 rounded-xl text-xs font-bold text-center transition shadow flex items-center justify-center gap-2">
+                    <button onclick="openLineModal()" class="col-span-2 bg-[#06C755] hover:bg-[#05b34c] text-white p-3 rounded-xl text-xs font-bold text-center transition shadow flex items-center justify-center gap-2 active:scale-95">
                         <span>💬</span> เข้าร่วมกลุ่ม LINE ห้องเรียนศิลปะ (ติดต่อครูสิปปกร) ↗
-                    </a>
+                    </button>
                     <a href="https://www.canva.com" target="_blank" class="bg-white/10 hover:bg-white/20 p-2.5 rounded-xl text-xs font-medium text-center transition flex items-center justify-center">🎨 Canva Design Tool</a>
                     <a href="https://classroom.google.com/c/ODk5NDc2MzEyOTAy?cjc=kvnl5t7n" target="_blank" class="bg-indigo-600/80 hover:bg-indigo-500 p-2.5 rounded-xl text-xs font-medium text-center transition border border-indigo-400/30 flex flex-col items-center justify-center">
                         <span>💻 Google Classroom</span>
@@ -449,6 +449,41 @@
         </div>
     </div>
 
+    <!-- SMART LINE GROUP JOIN MODAL (แก้ปัญหาเปิดลิงก์วนลูป) -->
+    <div id="lineJoinModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4" onclick="closeLineModal()">
+        <div class="bg-white rounded-2xl p-5 max-w-xs w-full shadow-2xl space-y-3 text-center" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 class="font-bold text-[#06C755] text-base flex items-center gap-1.5">
+                    <span>💬</span> เข้ากลุ่ม LINE ห้องเรียนศิลปะ
+                </h3>
+                <button onclick="closeLineModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+            </div>
+            
+            <p class="text-[11px] text-slate-600 leading-relaxed">
+                เลือกวิธีเข้ากลุ่มที่สะดวกที่สุด (หากกดปุ่มเปิดแอปแล้วเด้งกลับ ให้<strong>สแกน QR Code</strong> หรือ<strong>คัดลอกลิงก์</strong>ไปวางในแชท LINE ครับ)
+            </p>
+
+            <!-- QR Code สำหรับสแกนหรือแคปหน้าจอ -->
+            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 flex flex-col items-center">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=https://line.me/ti/g/te8cvj8Kms" alt="QR Code กลุ่ม LINE" class="w-36 h-36 rounded-xl bg-white p-1.5 shadow-sm border border-slate-100">
+                <span class="text-[10px] text-slate-500 mt-1.5">แคปหน้าจอนี้แล้วสแกนในแอป LINE ได้เลย</span>
+            </div>
+
+            <!-- ปุ่มตัวเลือก 3 ทาง -->
+            <div class="space-y-2 pt-1">
+                <a href="line://ti/g/te8cvj8Kms" class="block w-full bg-[#06C755] hover:bg-[#05b34c] text-white py-2.5 rounded-xl text-xs font-bold shadow active:scale-95 transition">
+                    🚀 เปิดแอป LINE ทันที (Deep Link)
+                </a>
+                <button onclick="copyLineLink()" id="copyLineBtn" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 py-2.5 rounded-xl text-xs font-bold border border-slate-300 active:scale-95 transition">
+                    📋 คัดลอกลิงก์กลุ่ม LINE
+                </button>
+                <a href="https://line.me/ti/g/te8cvj8Kms" target="_blank" rel="noopener noreferrer" class="block text-[11px] text-indigo-600 underline pt-1">
+                    เปิดผ่านเบราว์เซอร์ภายนอก ↗
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- JAVASCRIPT -->
     <script>
         function toggleMenu() {
@@ -464,6 +499,28 @@
 
         function closeModal() {
             document.getElementById('customModal').classList.add('hidden');
+        }
+
+        // SMART LINE MODAL LOGIC
+        function openLineModal() {
+            document.getElementById('lineJoinModal').classList.remove('hidden');
+        }
+
+        function closeLineModal() {
+            document.getElementById('lineJoinModal').classList.add('hidden');
+        }
+
+        function copyLineLink() {
+            const lineUrl = "https://line.me/ti/g/te8cvj8Kms";
+            navigator.clipboard.writeText(lineUrl).then(() => {
+                const btn = document.getElementById('copyLineBtn');
+                btn.innerText = "✅ คัดลอกลิงก์แล้ว! นำไปวางใน LINE ได้เลย";
+                btn.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+                setTimeout(() => {
+                    btn.innerText = "📋 คัดลอกลิงก์กลุ่ม LINE";
+                    btn.classList.remove('bg-emerald-50', 'text-emerald-700', 'border-emerald-300');
+                }, 3000);
+            });
         }
 
         function addPost() {
